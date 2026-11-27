@@ -1,0 +1,2 @@
+-keep class ir.adivery.** { *; }
+-dontwarn ir.adivery.**
