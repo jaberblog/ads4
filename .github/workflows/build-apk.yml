@@ -28,15 +28,15 @@ jobs:
           channel: 'stable'
           cache: true
 
+      - name: Get Flutter dependencies
+        run: flutter pub get
+
       - name: Setup Gradle Wrapper
         run: |
           if [ ! -f android/gradle/wrapper/gradle-wrapper.jar ]; then
             cd android && gradle wrapper --gradle-version 8.7
           fi
           chmod +x android/gradlew
-
-      - name: Get Flutter dependencies
-        run: flutter pub get
 
       - name: Build APK
         run: flutter build apk --release
